@@ -47,9 +47,9 @@ export const InsightsBanner: React.FC<InsightsBannerProps> = ({
     if (Math.abs(missDiff) < 0.5) {
       insights.push(`Both algorithms achieved the same deadline miss rate of **${bMiss.toFixed(1)}%**.`);
     } else if (missDiff < 0) {
-      insights.push(`Deadline-Aware reduced deadline misses from **${bMiss.toFixed(1)}%** to **${pMiss.toFixed(1)}%** — a ${Math.abs(missDiff).toFixed(1)} percentage point improvement.`);
+      insights.push(`Deadline-Aware reduced deadline misses from **${bMiss.toFixed(1)}%** to **${pMiss.toFixed(1)}%** (${Math.abs(missDiff).toFixed(1)} percentage points lower).`);
     } else {
-      insights.push(`Standard Priority had a lower miss rate (**${bMiss.toFixed(1)}%** vs **${pMiss.toFixed(1)}%**) — a trade-off of deadline-urgency reordering in this workload.`);
+      insights.push(`Standard Priority had a lower miss rate (**${bMiss.toFixed(1)}%** vs **${pMiss.toFixed(1)}%**), reflecting a trade-off of deadline-urgency reordering in this workload.`);
     }
 
     // VM utilization insight

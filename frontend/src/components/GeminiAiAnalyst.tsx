@@ -160,11 +160,11 @@ Answer in 2-3 concise, technically precise sentences suitable for answering an e
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{
-            width: 38,
-            height: 38,
+            width: 36,
+            height: 36,
             borderRadius: 'var(--r-md)',
-            background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.2))',
-            border: '1px solid rgba(56, 189, 248, 0.3)',
+            background: 'var(--cyan-dim)',
+            border: '1px solid var(--border-strong)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

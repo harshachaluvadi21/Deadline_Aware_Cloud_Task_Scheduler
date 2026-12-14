@@ -19,6 +19,15 @@ export const Navbar: React.FC<NavbarProps> = ({ backendConnected }) => {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
   const links = [
@@ -86,6 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ backendConnected }) => {
               className="navbar-hamburger"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               <span /><span /><span />
             </button>

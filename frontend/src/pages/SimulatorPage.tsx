@@ -69,8 +69,18 @@ const Tip: React.FC<{ text: string }> = ({ text }) => {
   const [show, setShow] = useState(false);
   return (
     <span className="tip-wrap">
-      <span className="tip-icon" onMouseEnter={() => setShow(true)} onMouseLeave={() => setShow(false)}>?</span>
-      {show && <span className="tip-content">{text}</span>}
+      <button
+        type="button"
+        className="tip-icon"
+        aria-label="Simulation parameter help"
+        onMouseEnter={() => setShow(true)}
+        onMouseLeave={() => setShow(false)}
+        onFocus={() => setShow(true)}
+        onBlur={() => setShow(false)}
+      >
+        ?
+      </button>
+      {show && <span className="tip-content" role="tooltip">{text}</span>}
     </span>
   );
 };
@@ -458,15 +468,15 @@ export const SimulatorPage: React.FC = () => {
                   Simulation Engine
                 </span>
                 <span className="badge badge-purple" style={{ fontSize: '0.7rem' }}>
-                  CloudSim Plus v4.0
+                  CloudSim Plus 8.0.0
                 </span>
               </div>
               
               <div className="engine-specs-pill">
-                <span>⚡ 4 Virtual Hosts</span>
-                <span>•</span>
+                <span>4 Virtual Hosts</span>
+                <span>·</span>
                 <span>16 Cores</span>
-                <span>•</span>
+                <span>·</span>
                 <span>32 GB RAM</span>
               </div>
 
@@ -482,17 +492,16 @@ export const SimulatorPage: React.FC = () => {
                       fontWeight: 600,
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: 4,
-                      color: workerOnline ? 'var(--green, #22c55e)' : 'var(--red, #ef4444)'
+                      gap: 5,
+                      color: workerOnline ? 'var(--success)' : 'var(--danger)'
                     }}>
                       <span style={{
                         width: 6,
                         height: 6,
                         borderRadius: '50%',
-                        backgroundColor: workerOnline ? 'var(--green, #22c55e)' : 'var(--red, #ef4444)',
-                        boxShadow: workerOnline ? '0 0 6px var(--green, #22c55e)' : 'none'
+                        backgroundColor: workerOnline ? 'var(--success)' : 'var(--danger)'
                       }} />
-                      Worker Status: {workerOnline ? 'ONLINE' : 'OFFLINE'}
+                      Worker: {workerOnline ? 'Online' : 'Offline'}
                     </span>
                   )}
                 </div>
@@ -504,7 +513,7 @@ export const SimulatorPage: React.FC = () => {
                     onClick={() => setExecutionTarget('SIMULATION')}
                     disabled={isLoading}
                   >
-                    ⚡ Simulation
+                    Simulation
                   </button>
                   <button
                     type="button"
@@ -517,7 +526,7 @@ export const SimulatorPage: React.FC = () => {
                     disabled={isLoading}
                     title="Dispatch scheduled tasks to the configured real execution worker"
                   >
-                    ⚙️ Real Worker
+                    Real Worker
                   </button>
                 </div>
                 {executionTarget === 'REAL_WORKER' && (
@@ -525,8 +534,8 @@ export const SimulatorPage: React.FC = () => {
                     marginTop: 8,
                     padding: '8px 10px',
                     borderRadius: 'var(--r-sm)',
-                    background: 'rgba(56, 189, 248, 0.08)',
-                    border: '1px solid rgba(56, 189, 248, 0.25)',
+                    background: 'var(--cyan-dim)',
+                    border: '1px solid var(--border-strong)',
                     fontSize: '0.72rem',
                     color: 'var(--cyan)',
                     lineHeight: 1.4,
@@ -536,8 +545,8 @@ export const SimulatorPage: React.FC = () => {
                     gap: 8,
                   }}>
                     <span>Tasks are scheduled first, then dispatched to the Render cloud worker for real CPU execution.</span>
-                    <Link to="/about" style={{ color: 'var(--accent)', textDecoration: 'underline', flexShrink: 0, fontWeight: 600 }}>
-                      How it works →
+                    <Link to="/about" style={{ color: 'var(--cyan)', textDecoration: 'underline', flexShrink: 0, fontWeight: 600 }}>
+                      How it works
                     </Link>
                   </div>
                 )}
@@ -552,13 +561,13 @@ export const SimulatorPage: React.FC = () => {
                 {isLoading ? (
                   <><span className="spinner" /> {executionTarget === 'REAL_WORKER' ? 'Executing on Real Worker…' : 'Running Simulation Engine…'}</>
                 ) : (
-                  executionTarget === 'REAL_WORKER' ? '⚙️ Run on Real Worker' : '🚀 Run Simulation'
+                  executionTarget === 'REAL_WORKER' ? 'Run on Real Worker' : 'Run Simulation'
                 )}
               </button>
 
               <div className="run-shortcuts-hint">
                 {tasks.length === 0 ? (
-                  <span>↑ Add tasks in Step 1 to enable execution</span>
+                  <span>Add tasks in Step 1 to enable execution</span>
                 ) : (
                   <span>Shortcut: Press <kbd>Ctrl+Enter</kbd> to run</span>
                 )}
@@ -603,7 +612,7 @@ export const SimulatorPage: React.FC = () => {
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   type="button"
                 >
-                  ↑ Modify Inputs
+                  Back to Inputs
                 </button>
               </div>
             </div>
@@ -657,7 +666,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
                 onClick={() => setActiveTab('overview')}
               >
-                <span>📊</span> Executive Overview
+                Executive Overview
               </button>
 
               <button
@@ -666,7 +675,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'datacenter' ? 'active' : ''}`}
                 onClick={() => setActiveTab('datacenter')}
               >
-                <span>☁️</span> Datacenter & Cost Model
+                Datacenter & Cost Model
               </button>
 
               <button
@@ -675,7 +684,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'timelines' ? 'active' : ''}`}
                 onClick={() => setActiveTab('timelines')}
               >
-                <span>⏱️</span> VM Timelines & Gantt
+                VM Timelines & Gantt
               </button>
 
               <button
@@ -684,7 +693,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'ledger' ? 'active' : ''}`}
                 onClick={() => setActiveTab('ledger')}
               >
-                <span>📋</span> Task Execution Ledger
+                Task Execution Ledger
                 <span className="tab-badge">{filteredProposedTasks.length}</span>
               </button>
 
@@ -694,7 +703,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'charts' ? 'active' : ''}`}
                 onClick={() => setActiveTab('charts')}
               >
-                <span>📈</span> Performance Charts & Math
+                Performance Charts & Math
               </button>
 
               <button
@@ -703,7 +712,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
                 onClick={() => setActiveTab('all')}
               >
-                <span>🌐</span> All Views
+                All Views
               </button>
             </div>
 
@@ -851,7 +860,7 @@ export const SimulatorPage: React.FC = () => {
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                   type="button"
                 >
-                  ↑ Modify Inputs
+                  Back to Inputs
                 </button>
               </div>
             </div>
@@ -893,7 +902,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
                 onClick={() => setActiveTab('overview')}
               >
-                <span>📊</span> Executive Overview
+                Executive Overview
               </button>
 
               <button
@@ -902,7 +911,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'datacenter' ? 'active' : ''}`}
                 onClick={() => setActiveTab('datacenter')}
               >
-                <span>☁️</span> Datacenter & Cost Model
+                Datacenter & Cost Model
               </button>
 
               <button
@@ -911,7 +920,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'timelines' ? 'active' : ''}`}
                 onClick={() => setActiveTab('timelines')}
               >
-                <span>⏱️</span> VM Timelines & Gantt
+                VM Timelines & Gantt
               </button>
 
               <button
@@ -920,7 +929,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'ledger' ? 'active' : ''}`}
                 onClick={() => setActiveTab('ledger')}
               >
-                <span>📋</span> Task Execution Ledger
+                Task Execution Ledger
                 <span className="tab-badge">{filteredSingleTasks.length}</span>
               </button>
 
@@ -930,7 +939,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'charts' ? 'active' : ''}`}
                 onClick={() => setActiveTab('charts')}
               >
-                <span>📈</span> Performance Charts & Math
+                Performance Charts & Math
               </button>
 
               <button
@@ -939,7 +948,7 @@ export const SimulatorPage: React.FC = () => {
                 className={`results-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
                 onClick={() => setActiveTab('all')}
               >
-                <span>🌐</span> All Views
+                All Views
               </button>
             </div>
 

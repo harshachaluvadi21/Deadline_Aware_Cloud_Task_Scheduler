@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const features = [
   {
     title: 'Deadline-Aware Scheduling',
-    desc: 'Prioritizes tasks using a composite score: deadline urgency (50%), task priority (35%), and waiting time (15%). Time-critical jobs are scheduled before their deadlines are breached.',
+    desc: 'Prioritizes tasks dynamically using P(t) = 100·P_base + Ω(t) + 10·W(t), combining base priority, inverse-slack deadline urgency, and waiting time.',
   },
   {
     title: 'Priority-Based Baseline',
@@ -74,12 +74,10 @@ const HeroPreview: React.FC = () => {
   return (
     <div className="hero-preview">
       <div className="hero-preview-card">
-        {/* Title bar */}
+        {/* Header bar */}
         <div className="hero-preview-bar">
-          <div className="hero-preview-dot" style={{ background: '#ef4444' }} />
-          <div className="hero-preview-dot" style={{ background: '#f59e0b' }} />
-          <div className="hero-preview-dot" style={{ background: '#10b981' }} />
-          <span className="hero-preview-title">Simulation Results: Deadline-Aware</span>
+          <span className="badge badge-proposed">CloudSim Plus 8.0</span>
+          <span className="hero-preview-title" style={{ textAlign: 'right' }}>4 VMs · 1,000 MIPS</span>
         </div>
 
         <div className="hero-preview-body">
@@ -268,10 +266,10 @@ export const LandingPage: React.FC = () => {
                 deadline receive a higher composite score and are dispatched sooner.
               </p>
               <ul className="scheduler-feature-list">
-                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Task priority (weight: 0.35)</li>
-                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Deadline urgency (weight: 0.50)</li>
-                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Waiting factor (weight: 0.15)</li>
-                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Fibonacci Heap priority queue</li>
+                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Base priority scaling (100 · P_base)</li>
+                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Dynamic deadline urgency Ω(t)</li>
+                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Waiting-time aging (10 · W(t))</li>
+                <li><span className="feature-dot" style={{ background: 'var(--proposed-color)' }} />Persistent Fibonacci Min-Heap</li>
               </ul>
             </div>
           </div>

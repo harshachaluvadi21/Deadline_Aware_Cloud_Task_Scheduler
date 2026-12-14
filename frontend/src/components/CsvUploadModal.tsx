@@ -222,16 +222,16 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
                 justifyContent: 'space-between',
                 marginBottom: '10px'
               }}>
-                <span style={{ color: '#4ade80', fontWeight: 600, fontSize: '0.95rem' }}>
-                  ✓ Validation Passed ({validationResult.taskCount} tasks detected)
+                <span style={{ color: 'var(--success)', fontWeight: 600, fontSize: '0.92rem' }}>
+                  Validation Passed ({validationResult.taskCount} tasks detected)
                 </span>
               </div>
 
               {/* Preview Table */}
-              <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid #334155', borderRadius: '6px' }}>
+              <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid var(--border-md)', borderRadius: 'var(--r-sm)' }}>
                 <table style={{ width: '100%', fontSize: '0.82rem', borderCollapse: 'collapse', textAlign: 'left' }}>
                   <thead>
-                    <tr style={{ background: '#0f172a', borderBottom: '1px solid #334155' }}>
+                    <tr style={{ background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border)' }}>
                       <th style={{ padding: '8px' }}>Task ID</th>
                       <th style={{ padding: '8px' }}>Priority</th>
                       <th style={{ padding: '8px' }}>Arrival (s)</th>
@@ -241,7 +241,7 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
                   </thead>
                   <tbody>
                     {validationResult.tasks.slice(0, 10).map((t) => (
-                      <tr key={t.taskId} style={{ borderBottom: '1px solid #1e293b' }}>
+                      <tr key={t.taskId} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                         <td style={{ padding: '6px 8px' }}>{t.taskId}</td>
                         <td style={{ padding: '6px 8px' }}>{t.priority}</td>
                         <td style={{ padding: '6px 8px' }}>{t.arrivalTime.toFixed(2)}</td>

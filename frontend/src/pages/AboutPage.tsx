@@ -61,7 +61,7 @@ export const AboutPage: React.FC = () => {
           
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginBottom: 20 }}>
             {/* Mode 1 */}
-            <div className="card" style={{ borderTop: '3px solid var(--accent)' }}>
+            <div className="card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                 <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>1. Simulation Mode</span>
                 <span className="badge badge-proposed">CloudSim Plus 8.0</span>
@@ -79,7 +79,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             {/* Mode 2 */}
-            <div className="card" style={{ borderTop: '3px solid #10b981' }}>
+            <div className="card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                 <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>2. Real Cloud Worker Mode</span>
                 <span className="badge badge-baseline" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.3)' }}>FastAPI · Render Free</span>
@@ -96,9 +96,13 @@ export const AboutPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="card" style={{ background: 'rgba(255, 255, 255, 0.02)', borderColor: 'var(--border)' }}>
+          <div className="card" style={{ background: 'var(--bg-glass)', borderColor: 'var(--border)' }}>
             <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text-primary)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span>🔒</span> Architectural Separation of Concerns
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Architectural Separation of Concerns</span>
             </div>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
               The real worker node does <strong>NOT</strong> make scheduling, priority, or deadline decisions.
